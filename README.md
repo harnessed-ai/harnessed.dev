@@ -47,6 +47,7 @@ public/           served as-is at the site root
   styles.css        the Nocturne theme (design tokens + component classes)
   demo.gif          demo on the sessions-restore page
   nudge-demo.gif    demo on the nudge page
+  nudge-overview.png  overview popup on the nudge page
 astro.config.mjs  Astro config
 ```
 

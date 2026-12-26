@@ -21,7 +21,7 @@ const footerLinks = [
     <Eyebrow>tmux-nudge</Eyebrow>
     <h1 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: clamp(36px, 4.6vw, 60px); line-height: 1.1; letter-spacing: -0.015em; margin: 0; margin-left: -0.05em; max-width: 22ch;">The pane that needs you, blinking</h1>
     <p style="font-size: 17px; line-height: 1.65; max-width: 62ch; margin: 24px 0 0; color: var(--color-text);">
-      A tmux plugin that nudges you when a pane needs a human — by blinking a label on the pane and its entry in the status bar. Anything can nudge you: a finished shell script, an idle build, or an AI coding agent waiting for your response.
+      A tmux plugin that nudges you when a pane needs a human — by blinking a label on the pane and its entry in the status bar. Anything can nudge you: a finished shell script, an idle build, or an AI coding agent waiting for your response. A popup shows every agent at once, and Mac notifications reach you in other apps.
     </p>
     <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;">
       <a href="https://github.com/harnessed-ai/tmux-nudge" target="_blank" rel="noopener" class="btn btn-primary" style="white-space: nowrap;">View on GitHub ↗</a>
@@ -95,6 +95,30 @@ const footerLinks = [
   <hr class="hr" />
 
   <section style="padding: 48px 0;">
+    <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 26px; margin: 0 0 14px;">Every agent in one view</h2>
+    <p style="font-size: 15.5px; line-height: 1.65; max-width: 64ch; margin: 0 0 20px; color: color-mix(in srgb, var(--color-text) 78%, transparent);">
+      prefix + a opens a popup with every agent pane, by window and session: working, waiting, done or idle, what it's doing right now and for how long, with a live preview beside it.
+    </p>
+    <img src={`${base}/nudge-overview.png`} alt="The tmux-nudge overview popup: agents grouped by window with their state, tool and current activity, and a live preview of the selected pane" loading="lazy" width="1260" height="802" style="display: block; width: 100%; height: auto; border: 1px solid var(--color-divider); border-radius: var(--radius-md); box-shadow: var(--shadow-md);" />
+    <p style="font-size: 14px; line-height: 1.6; margin-top: 16px; color: color-mix(in srgb, var(--color-text) 62%, transparent); max-width: 64ch;"><strong style="font-weight: 600; color: var(--color-text);">Enter</strong> jumps to a pane, <strong style="font-weight: 600; color: var(--color-text);">n</strong> steps through the ones that need you, and <strong style="font-weight: 600; color: var(--color-text);">x</strong> stops an agent after a y/n. It can show agents in tmux on other machines over ssh too. If you already use prefix + a, your binding stays; pick another key with @nudge-watch-key.</p>
+  </section>
+
+  <hr class="hr" />
+
+  <section style="padding: 48px 0;">
+    <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 26px; margin: 0 0 14px;">Mac notifications and sounds</h2>
+    <p style="font-size: 15.5px; line-height: 1.65; max-width: 64ch; margin: 0 0 20px; color: color-mix(in srgb, var(--color-text) 78%, transparent);">
+      In another app? Get a macOS notification, a sound, or both when an AI agent finishes, needs you or fails. Nothing fires while you're already looking at the pane. Both are off until you turn them on.
+    </p>
+    <pre style="background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: var(--radius-md); padding: 16px 18px; margin: 0; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.7; color: var(--color-text); max-width: 620px;">set -g focus-events on
+set -g @nudge-alert on     # notification
+set -g @nudge-sound on     # a different sound for done, waiting and error</pre>
+    <p style="font-size: 14px; line-height: 1.6; margin-top: 16px; color: color-mix(in srgb, var(--color-text) 62%, transparent); max-width: 64ch;">With terminal-notifier installed, clicking a notification takes you to the pane. Try it with nudge alert-test.</p>
+  </section>
+
+  <hr class="hr" />
+
+  <section style="padding: 48px 0;">
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 26px; margin: 0 0 18px;">CLI</h2>
     <pre style="background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: var(--radius-md); padding: 16px 18px; margin: 0; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.7; color: var(--color-text); max-width: 620px;">nudge init                      # set up the renderer; saves your config
 nudge install                   # wire the shell + the shared agent hook (Claude, Codex, OpenCode, Kiro)
@@ -103,7 +127,9 @@ nudge on  [-t pane] [-s state]  # state: needs-input | done | error
 nudge off [-t pane]
 nudge sync -t pane              # redraw a pane from the shared agent state
 nudge next                      # jump to the next pane that needs you (prefix + g)
-nudge status</pre>
+nudge status
+nudge watch                     # the overview (prefix + a)
+nudge alert-test                # try the Mac notification and sound</pre>
   </section>
 
   <hr class="hr" />
@@ -111,7 +137,7 @@ nudge status</pre>
   <section id="install" style="padding: 48px 0 80px;">
     <Eyebrow>Install</Eyebrow>
     <h2 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 26px; margin: 0 0 20px;">TPM (recommended)</h2>
-    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 16px; color: color-mix(in srgb, var(--color-text) 78%, transparent); max-width: 62ch;">Add one line and press prefix + I. On first load tmux-nudge also wires the shell integration and the shared agent hook for Claude Code, Codex, OpenCode and Kiro CLI, for whatever you have installed. Codex runs a new hook only once you approve it in its /hooks screen.</p>
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 16px; color: color-mix(in srgb, var(--color-text) 78%, transparent); max-width: 62ch;">Add one line and press prefix + I. On first load tmux-nudge also wires the shell integration and the shared agent hook for Claude Code, Codex, OpenCode and Kiro CLI, for whatever you have installed. Codex runs a new hook only once you approve it in its /hooks screen. The overview popup needs tmux 3.3 or later, and is built with Go if you have it or downloaded if you don't.</p>
     <pre style="background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: var(--radius-md); padding: 16px 18px; margin: 0; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; color: var(--color-text); max-width: 520px;">set -g @plugin 'harnessed-ai/tmux-nudge'</pre>
     <CopyButton command={installCmd} />
 
