@@ -28,8 +28,8 @@ const footerLinks = [
       <a href="#install" class="btn btn-secondary" style="white-space: nowrap;">Install</a>
     </div>
     <figure style="margin: 44px 0 0;">
-      <img src={`${base}/nudge-demo.gif`} alt="tmux-nudge blinking a label on a pane and its status-bar entry while a pane waits for a human, then auto-clearing when viewed" loading="lazy" width="960" height="581" style="display: block; width: 100%; height: auto; border: 1px solid var(--color-divider); border-radius: var(--radius-md); box-shadow: var(--shadow-md);" />
-      <figcaption style="margin-top: 12px; font-size: 13px; color: var(--color-text); opacity: 0.6;">A pane demanding attention — blinking until you look, then auto-clearing.</figcaption>
+      <img src={`${base}/nudge-demo.gif`} alt="Two AI agents side by side in tmux. One asks for permission and its pane gets a blinking orange waiting label. Pressing prefix + g jumps to it, then to an agent that finished in another session." loading="lazy" width="952" height="448" style="display: block; width: 100%; height: auto; border: 1px solid var(--color-divider); border-radius: var(--radius-md); box-shadow: var(--shadow-md);" />
+      <figcaption style="margin-top: 12px; font-size: 13px; color: var(--color-text); opacity: 0.6;">An agent asks for permission. prefix + g takes you to it, in any session.</figcaption>
     </figure>
   </section>
 
@@ -99,7 +99,7 @@ const footerLinks = [
     <p style="font-size: 15.5px; line-height: 1.65; max-width: 64ch; margin: 0 0 20px; color: color-mix(in srgb, var(--color-text) 78%, transparent);">
       prefix + a opens a popup with every agent pane, by window and session: working, waiting, done or idle, what it's doing right now and for how long, with a live preview beside it.
     </p>
-    <img src={`${base}/nudge-overview.png`} alt="The tmux-nudge overview popup: agents grouped by window with their state, tool and current activity, and a live preview of the selected pane" loading="lazy" width="1260" height="802" style="display: block; width: 100%; height: auto; border: 1px solid var(--color-divider); border-radius: var(--radius-md); box-shadow: var(--shadow-md);" />
+    <img src={`${base}/nudge-overview.png`} alt="The tmux-nudge overview popup: agents grouped by window with their state, tool and current activity, and a live preview of the selected pane" loading="lazy" width="1032" height="786" style="display: block; width: 100%; height: auto; border: 1px solid var(--color-divider); border-radius: var(--radius-md); box-shadow: var(--shadow-md);" />
     <p style="font-size: 14px; line-height: 1.6; margin-top: 16px; color: color-mix(in srgb, var(--color-text) 62%, transparent); max-width: 64ch;"><strong style="font-weight: 600; color: var(--color-text);">Enter</strong> jumps to a pane, <strong style="font-weight: 600; color: var(--color-text);">n</strong> steps through the ones that need you, and <strong style="font-weight: 600; color: var(--color-text);">x</strong> stops an agent after a y/n. It can show agents in tmux on other machines over ssh too. If you already use prefix + a, your binding stays; pick another key with @nudge-watch-key.</p>
   </section>
 
