@@ -88,14 +88,14 @@ const footerLinks = [
       <p style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 15px; color: var(--color-accent); margin: 0; font-feature-settings: 'tnum' 1;">02</p>
       <div>
         <h3 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 22px; margin: 0 0 8px;">Save</h3>
-        <p style="font-size: 15.5px; line-height: 1.65; margin: 0; max-width: 60ch; color: color-mix(in srgb, var(--color-text) 78%, transparent);">A @resurrect-hook-post-save-layout hook — it runs before resurrect points last at the new file — rewrites each AI pane's command in resurrect's own save file to a bare resume command (claude --resume &lt;id&gt;, codex resume &lt;id&gt;, …), the only thing persisted to disk. A marker counts only while the CLI that stamped it is still running in the pane; otherwise the id comes from the running CLI's own command line, so a restored pane you haven't touched survives the next reboot too. The CLI's own flags are never replayed.</p>
+        <p style="font-size: 15.5px; line-height: 1.65; margin: 0; max-width: 60ch; color: color-mix(in srgb, var(--color-text) 78%, transparent);">A @resurrect-hook-post-save-layout hook — it runs before resurrect points last at the new file — rewrites each AI pane's command in resurrect's own save file to a bare resume command (claude --resume &lt;id&gt;, codex resume &lt;id&gt;, …), the only thing persisted to disk. A marker counts only while the CLI that stamped it is still running in the pane; otherwise the id comes from the running CLI's own command line, so a restored pane you haven't touched survives the next reboot too. The CLI's own flags are never replayed. To start restored sessions with flags of your own, set @ai-restore-claude-command, e.g. 'claude --dangerously-skip-permissions'.</p>
       </div>
     </div>
     <div style="display: grid; grid-template-columns: minmax(64px,120px) minmax(0,1fr); gap: 28px 48px; align-items: baseline; padding: 22px 0; border-top: 1px solid color-mix(in srgb, var(--color-neutral-700) 60%, transparent);">
       <p style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 15px; color: var(--color-accent); margin: 0; font-feature-settings: 'tnum' 1;">03</p>
       <div>
         <h3 style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 22px; margin: 0 0 8px;">Restore</h3>
-        <p style="font-size: 15.5px; line-height: 1.65; margin: 0; max-width: 60ch; color: color-mix(in srgb, var(--color-text) 78%, transparent);">resurrect replays that command unchanged, in the CLI's own working directory. The AI pane reopens already inside your prior conversation — even with many AI panes in the same directory, since the id is stamped per-pane.</p>
+        <p style="font-size: 15.5px; line-height: 1.65; margin: 0; max-width: 60ch; color: color-mix(in srgb, var(--color-text) 78%, transparent);">The plugin types that command into every AI pane at once, in the CLI's own working directory, so sessions don't wait for each other. The AI pane reopens already inside your prior conversation — even with many AI panes in the same directory, since the id is stamped per-pane.</p>
       </div>
     </div>
   </section>
